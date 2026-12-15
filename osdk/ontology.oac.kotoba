@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kanayama
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kanayamacircularmetallurgy.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kanayama")
+  (:iri-base "https://itonami.cloud/ns/kanayama-circular-metallurgy#")
+
+  (class :kanayama-circular-metallurgy/IntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kanayama-circular-metallurgy/DomainGovernedArtifact])
+    (:primary-key :kanayama-circular-metallurgy/entityId)
+    (:required [:kanayama-circular-metallurgy/entityId :kanayama-circular-metallurgy/baleId :kanayama-circular-metallurgy/originFacility :kanayama-circular-metallurgy/grossWeightKg :kanayama-circular-metallurgy/alloySeries :kanayama-circular-metallurgy/qaPassed :kanayama-circular-metallurgy/qaTimestamp])
+    (:invariant "An IntakeLot must have grossWeightKg > 0 and qaPassed must be true before it can be linked to a MeltingAttestation.")
+    (:meaning "source-material"))
+
+  (class :kanayama-circular-metallurgy/MeltingAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:kanayama-circular-metallurgy/DomainGovernedArtifact])
+    (:primary-key :kanayama-circular-metallurgy/entityId)
+    (:required [:kanayama-circular-metallurgy/entityId :kanayama-circular-metallurgy/furnaceId :kanayama-circular-metallurgy/meltTemperatureCelsius :kanayama-circular-metallurgy/alloyComposition :kanayama-circular-metallurgy/drossRecoveryRate :kanayama-circular-metallurgy/meltTimestamp :kanayama-circular-metallurgy/attestationSigned])
+    (:invariant "A MeltRun must have meltTemperatureCelsius >= 700 and drossRecoveryRate between 0.0 and 1.0 inclusive.")
+    (:meaning "process-attestation"))
+
+  (class :kanayama-circular-metallurgy/DcCastingAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:kanayama-circular-metallurgy/DomainGovernedArtifact])
+    (:primary-key :kanayama-circular-metallurgy/entityId)
+    (:required [:kanayama-circular-metallurgy/entityId :kanayama-circular-metallurgy/slabId :kanayama-circular-metallurgy/castingSpeedMmPerSec :kanayama-circular-metallurgy/surfaceQualityGrade :kanayama-circular-metallurgy/castingTimestamp :kanayama-circular-metallurgy/attestationSigned])
+    (:invariant "A CastSlab must have castingSpeedMmPerSec > 0 and surfaceQualityGrade must be one of A, B, or C.")
+    (:meaning "intermediate-product"))
+
+  (class :kanayama-circular-metallurgy/RollingAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:kanayama-circular-metallurgy/DomainGovernedArtifact])
+    (:primary-key :kanayama-circular-metallurgy/entityId)
+    (:required [:kanayama-circular-metallurgy/entityId :kanayama-circular-metallurgy/coilId :kanayama-circular-metallurgy/reductionRatio :kanayama-circular-metallurgy/finalThicknessMm :kanayama-circular-metallurgy/rollingTimestamp :kanayama-circular-metallurgy/coilQualified])
+    (:invariant "A RolledCoil must have finalThicknessMm > 0 and coilQualified must be true before shipment.")
+    (:meaning "finished-product"))
+
+  (class :kanayama-circular-metallurgy/AirEmissionsAuditRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:kanayama-circular-metallurgy/DomainGovernedArtifact])
+    (:primary-key :kanayama-circular-metallurgy/entityId)
+    (:required [:kanayama-circular-metallurgy/entityId :kanayama-circular-metallurgy/auditPeriodStart :kanayama-circular-metallurgy/auditPeriodEnd :kanayama-circular-metallurgy/particulateMatterUgM3 :kanayama-circular-metallurgy/noxPpm :kanayama-circular-metallurgy/soxPpm :kanayama-circular-metallurgy/compliant])
+    (:invariant "An EmissionsAudit must have compliant = true or a documented remediation plan before the next audit period begins.")
+    (:meaning "compliance-record"))
+
+  (class :kanayama-circular-metallurgy/SilenRecyclingReview
+    (:extends [:kotoba/Resource])
+    (:implements [:kanayama-circular-metallurgy/DomainGovernedArtifact])
+    (:primary-key :kanayama-circular-metallurgy/entityId)
+    (:required [:kanayama-circular-metallurgy/entityId :kanayama-circular-metallurgy/reviewPeriod :kanayama-circular-metallurgy/siliconRecoveredKg :kanayama-circular-metallurgy/recoveryEfficiency :kanayama-circular-metallurgy/purityGrade :kanayama-circular-metallurgy/reviewTimestamp])
+    (:invariant "A SiliconRecovery must have recoveryEfficiency >= 0.0 and purityGrade must be recorded before the review is closed.")
+    (:meaning "byproduct-review"))
+
+  (relation :kanayama-circular-metallurgy/intakeToMelting
+    (:from :kanayama-circular-metallurgy/IntakeRecord)
+    (:to :kanayama-circular-metallurgy/MeltingAttestation)
+    (:foreign-key :kanayama-circular-metallurgy/entityId))
+
+  (relation :kanayama-circular-metallurgy/meltingToCasting
+    (:from :kanayama-circular-metallurgy/MeltingAttestation)
+    (:to :kanayama-circular-metallurgy/DcCastingAttestation)
+    (:foreign-key :kanayama-circular-metallurgy/entityId))
+
+  (relation :kanayama-circular-metallurgy/castingToRolling
+    (:from :kanayama-circular-metallurgy/DcCastingAttestation)
+    (:to :kanayama-circular-metallurgy/RollingAttestation)
+    (:foreign-key :kanayama-circular-metallurgy/entityId))
+
+  (relation :kanayama-circular-metallurgy/meltingToDrossReview
+    (:from :kanayama-circular-metallurgy/MeltingAttestation)
+    (:to :kanayama-circular-metallurgy/SilenRecyclingReview)
+    (:foreign-key :kanayama-circular-metallurgy/entityId))
+
+  (relation :kanayama-circular-metallurgy/meltingToEmissionsAudit
+    (:from :kanayama-circular-metallurgy/MeltingAttestation)
+    (:to :kanayama-circular-metallurgy/AirEmissionsAuditRecord)
+    (:foreign-key :kanayama-circular-metallurgy/entityId))
+
+  (action :kanayama-circular-metallurgy/register-intake-lot
+    (:target :kanayama-circular-metallurgy/IntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new UBC bale or scrap lot into the intake record with weight, origin, and alloy series data."))
+
+  (action :kanayama-circular-metallurgy/sign-melting-attestation
+    (:target :kanayama-circular-metallurgy/MeltingAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a melting attestation as signed off after furnace run completion and alloy verification."))
+
+  (action :kanayama-circular-metallurgy/qualify-rolling-coil
+    (:target :kanayama-circular-metallurgy/RollingAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the coil qualification flag to true after dimensional and metallurgical testing passes."))
+
+  (action :kanayama-circular-metallurgy/log-emissions-audit
+    (:target :kanayama-circular-metallurgy/AirEmissionsAuditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates an air emissions audit record with measured pollutant concentrations and compliance determination."))
+
+  (action :kanayama-circular-metallurgy/complete-silen-review
+    (:target :kanayama-circular-metallurgy/SilenRecyclingReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a silicon recycling review with recovery efficiency and purity grade results."))
+
+)
