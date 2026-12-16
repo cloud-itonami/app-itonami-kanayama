@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace qualifyRollingCoil {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    attestationTimestamp: {
+      displayName: 'AttestationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     coilId: {
       displayName: 'CoilId';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    coilQualified: {
-      displayName: 'CoilQualified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,8 +53,8 @@ export namespace qualifyRollingCoil {
       nullable: false;
       type: 'string';
     };
-    finalThicknessMm: {
-      displayName: 'FinalThicknessMm';
+    exitThicknessMm: {
+      displayName: 'ExitThicknessMm';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -59,17 +65,29 @@ export namespace qualifyRollingCoil {
       nullable: false;
       type: 'string';
     };
-    reductionRatio: {
-      displayName: 'ReductionRatio';
+    mechanicalPropertiesVerified: {
+      displayName: 'MechanicalPropertiesVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reductionRatioPercent: {
+      displayName: 'ReductionRatioPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    rollingTimestamp: {
-      displayName: 'RollingTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace qualifyRollingCoil {
   };
 
   /**
-   * Sets the coil qualification flag to true after dimensional and metallurgical testing passes.
+   * Qualifies a rolled coil for downstream use by verifying mechanical properties against alloy specification.
    */
   export interface Params {
-    readonly coilId: ActionParam.PrimitiveType<'string'>;
+    readonly attestationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly coilQualified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coilId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +121,17 @@ export namespace qualifyRollingCoil {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly finalThicknessMm: ActionParam.PrimitiveType<'double'>;
+    readonly exitThicknessMm: ActionParam.PrimitiveType<'double'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reductionRatio: ActionParam.PrimitiveType<'double'>;
+    readonly mechanicalPropertiesVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly rollingTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reductionRatioPercent: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace qualifyRollingCoil {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets the coil qualification flag to true after dimensional and metallurgical testing passes.
+     * Qualifies a rolled coil for downstream use by verifying mechanical properties against alloy specification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: qualifyRollingCoil.Params,
@@ -132,29 +156,32 @@ export namespace qualifyRollingCoil {
 }
 
 /**
- * Sets the coil qualification flag to true after dimensional and metallurgical testing passes.
+ * Qualifies a rolled coil for downstream use by verifying mechanical properties against alloy specification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [attestationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} coilId
- * @param {ActionParam.PrimitiveType<"boolean">} [coilQualified]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} finalThicknessMm
+ * @param {ActionParam.PrimitiveType<"double">} exitThicknessMm
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} reductionRatio
- * @param {ActionParam.PrimitiveType<"timestamp">} [rollingTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} [mechanicalPropertiesVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} reductionRatioPercent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface qualifyRollingCoil extends ActionDefinition<qualifyRollingCoil.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'qualifyRollingCoil';
-    description: 'Sets the coil qualification flag to true after dimensional and metallurgical testing passes.';
+    description: 'Qualifies a rolled coil for downstream use by verifying mechanical properties against alloy specification.';
     displayName: 'Qualify Rolling Coil';
     modifiedEntities: {
       RollingAttestation: {

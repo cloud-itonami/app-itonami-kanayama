@@ -11,14 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace signMeltingAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    alloyComposition: {
-      displayName: 'AlloyComposition';
+    attestationTimestamp: {
+      displayName: 'AttestationTimestamp';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    attestationSigned: {
-      displayName: 'AttestationSigned';
+    compositionVerified: {
+      displayName: 'CompositionVerified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -28,12 +34,6 @@ export namespace signMeltingAttestation {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    drossRecoveryRate: {
-      displayName: 'DrossRecoveryRate';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,17 +65,29 @@ export namespace signMeltingAttestation {
       nullable: false;
       type: 'string';
     };
+    holdDurationSeconds: {
+      displayName: 'HoldDurationSeconds';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     meltTemperatureCelsius: {
       displayName: 'MeltTemperatureCelsius';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    meltTimestamp: {
-      displayName: 'MeltTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,16 +104,16 @@ export namespace signMeltingAttestation {
   };
 
   /**
-   * Marks a melting attestation as signed off after furnace run completion and alloy verification.
+   * Signs and finalizes a melting attestation after furnace run completion and composition verification.
    */
   export interface Params {
-    readonly alloyComposition: ActionParam.PrimitiveType<'string'>;
+    readonly attestationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly attestationSigned?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compositionVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly drossRecoveryRate?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,9 +125,13 @@ export namespace signMeltingAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly holdDurationSeconds: ActionParam.PrimitiveType<'integer'>;
+
     readonly meltTemperatureCelsius: ActionParam.PrimitiveType<'double'>;
 
-    readonly meltTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace signMeltingAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a melting attestation as signed off after furnace run completion and alloy verification.
+     * Signs and finalizes a melting attestation after furnace run completion and composition verification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: signMeltingAttestation.Params,
@@ -140,30 +156,32 @@ export namespace signMeltingAttestation {
 }
 
 /**
- * Marks a melting attestation as signed off after furnace run completion and alloy verification.
+ * Signs and finalizes a melting attestation after furnace run completion and composition verification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} alloyComposition
- * @param {ActionParam.PrimitiveType<"boolean">} [attestationSigned]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [attestationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [compositionVerified]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} [drossRecoveryRate]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} furnaceId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"integer">} holdDurationSeconds
  * @param {ActionParam.PrimitiveType<"double">} meltTemperatureCelsius
- * @param {ActionParam.PrimitiveType<"timestamp">} [meltTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface signMeltingAttestation extends ActionDefinition<signMeltingAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'signMeltingAttestation';
-    description: 'Marks a melting attestation as signed off after furnace run completion and alloy verification.';
+    description: 'Signs and finalizes a melting attestation after furnace run completion and composition verification.';
     displayName: 'Sign Melting Attestation';
     modifiedEntities: {
       MeltingAttestation: {

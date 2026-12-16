@@ -17,36 +17,45 @@ import type {
 
 export namespace RollingAttestation {
   export type PropertyKeys =
+    | 'attestationTimestamp'
+    | 'canonicalTargetId'
     | 'coilId'
-    | 'coilQualified'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'finalThicknessMm'
+    | 'exitThicknessMm'
     | 'governanceStatus'
-    | 'reductionRatio'
-    | 'rollingTimestamp'
+    | 'mechanicalPropertiesVerified'
+    | 'ontologyVerificationState'
+    | 'reductionRatioPercent'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly castingAttestations: $SingleLinkAccessor<DcCastingAttestation>;
+    readonly sourceDcCastingAttestation: $SingleLinkAccessor<DcCastingAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoilId'
+     *   display name: 'AttestationTimestamp'
      */
-    readonly coilId: $PropType['string'] | undefined;
+    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoilQualified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coilQualified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoilId'
+     */
+    readonly coilId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +83,9 @@ export namespace RollingAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'FinalThicknessMm'
+     *   display name: 'ExitThicknessMm'
      */
-    readonly finalThicknessMm: $PropType['double'] | undefined;
+    readonly exitThicknessMm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace RollingAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'ReductionRatio'
+     *   display name: 'MechanicalPropertiesVerified'
      */
-    readonly reductionRatio: $PropType['double'] | undefined;
+    readonly mechanicalPropertiesVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RollingTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rollingTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReductionRatioPercent'
+     */
+    readonly reductionRatioPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface RollingAttestation extends $ObjectTypeDefinition {
     strictProps: RollingAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RollingAttestation';
-    description: 'Attests to hot or cold rolling passes, recording reduction ratios, thickness, and coil qualification status.';
+    description: 'Attestation for a hot or cold rolling pass, documenting reduction ratio, exit thickness, and mechanical properties.';
     displayName: 'Rolling Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface RollingAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      castingAttestations: $ObjectMetadata.Link<DcCastingAttestation, false>;
+      sourceDcCastingAttestation: $ObjectMetadata.Link<DcCastingAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,21 @@ export interface RollingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoilId'
+       *   display name: 'AttestationTimestamp'
        */
-      coilId: $PropertyDef<'string', 'nullable', 'single'>;
+      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoilQualified'
+       *   display name: 'CanonicalTargetId'
        */
-      coilQualified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoilId'
+       */
+      coilId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,9 @@ export interface RollingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FinalThicknessMm'
+       *   display name: 'ExitThicknessMm'
        */
-      finalThicknessMm: $PropertyDef<'double', 'nullable', 'single'>;
+      exitThicknessMm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface RollingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReductionRatio'
+       *   display name: 'MechanicalPropertiesVerified'
        */
-      reductionRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      mechanicalPropertiesVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RollingTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      rollingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReductionRatioPercent'
+       */
+      reductionRatioPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

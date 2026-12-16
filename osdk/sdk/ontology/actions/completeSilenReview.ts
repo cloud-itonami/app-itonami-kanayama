@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace completeSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    drossBatchId: {
+      displayName: 'DrossBatchId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,35 +53,41 @@ export namespace completeSilenReview {
       nullable: false;
       type: 'string';
     };
-    purityGrade: {
-      displayName: 'PurityGrade';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    recoveryEfficiency: {
-      displayName: 'RecoveryEfficiency';
+    purityGrade: {
+      displayName: 'PurityGrade';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    recoveryYieldPercent: {
+      displayName: 'RecoveryYieldPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    reviewPeriod: {
-      displayName: 'ReviewPeriod';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    reviewApproved: {
+      displayName: 'ReviewApproved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     reviewTimestamp: {
       displayName: 'ReviewTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    siliconRecoveredKg: {
-      displayName: 'SiliconRecoveredKg';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,14 @@ export namespace completeSilenReview {
   };
 
   /**
-   * Finalizes a silicon recycling review with recovery efficiency and purity grade results.
+   * Completes a dross silicon recovery review by recording yield and approving or rejecting the batch.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly drossBatchId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +121,17 @@ export namespace completeSilenReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly purityGrade?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recoveryEfficiency: ActionParam.PrimitiveType<'double'>;
+    readonly purityGrade: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewPeriod: ActionParam.PrimitiveType<'string'>;
+    readonly recoveryYieldPercent: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly reviewTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly siliconRecoveredKg: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace completeSilenReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalizes a silicon recycling review with recovery efficiency and purity grade results.
+     * Completes a dross silicon recovery review by recording yield and approving or rejecting the batch.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeSilenReview.Params,
@@ -132,29 +156,32 @@ export namespace completeSilenReview {
 }
 
 /**
- * Finalizes a silicon recycling review with recovery efficiency and purity grade results.
+ * Completes a dross silicon recovery review by recording yield and approving or rejecting the batch.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} drossBatchId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [purityGrade]
- * @param {ActionParam.PrimitiveType<"double">} recoveryEfficiency
- * @param {ActionParam.PrimitiveType<"string">} reviewPeriod
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} purityGrade
+ * @param {ActionParam.PrimitiveType<"double">} recoveryYieldPercent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [reviewApproved]
  * @param {ActionParam.PrimitiveType<"timestamp">} [reviewTimestamp]
- * @param {ActionParam.PrimitiveType<"double">} siliconRecoveredKg
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeSilenReview extends ActionDefinition<completeSilenReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeSilenReview';
-    description: 'Finalizes a silicon recycling review with recovery efficiency and purity grade results.';
+    description: 'Completes a dross silicon recovery review by recording yield and approving or rejecting the batch.';
     displayName: 'Complete Silicon Recycling Review';
     modifiedEntities: {
       SilenRecyclingReview: {
