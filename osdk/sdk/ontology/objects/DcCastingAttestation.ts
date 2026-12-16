@@ -18,43 +18,58 @@ import type {
 
 export namespace DcCastingAttestation {
   export type PropertyKeys =
-    | 'attestationSigned'
-    | 'castingSpeedMmPerSec'
-    | 'castingTimestamp'
+    | 'attestationTimestamp'
+    | 'canonicalTargetId'
+    | 'castCoilId'
+    | 'coilDiameterMm'
+    | 'coolingRateCelsiusPerSecond'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'slabId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'surfaceQualityGrade'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly meltingAttestations: $SingleLinkAccessor<MeltingAttestation>;
     readonly rollingAttestations: RollingAttestation.ObjectSet;
+    readonly sourceMeltingAttestation: $SingleLinkAccessor<MeltingAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationSigned'
+     *   display name: 'AttestationTimestamp'
      */
-    readonly attestationSigned: $PropType['boolean'] | undefined;
+    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CastingSpeedMmPerSec'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly castingSpeedMmPerSec: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CastingTimestamp'
+     *   display name: 'CastCoilId'
      */
-    readonly castingTimestamp: $PropType['timestamp'] | undefined;
+    readonly castCoilId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoilDiameterMm'
+     */
+    readonly coilDiameterMm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoolingRateCelsiusPerSecond'
+     */
+    readonly coolingRateCelsiusPerSecond: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +103,15 @@ export namespace DcCastingAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'SlabId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly slabId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface DcCastingAttestation extends $ObjectTypeDefinition {
     strictProps: DcCastingAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DcCastingAttestation';
-    description: 'Records the DC casting run producing a slab or coil precursor, including cooling parameters and surface quality.';
+    description: 'Attestation for a direct-chill casting run, recording coil geometry, cooling rate, and surface quality.';
     displayName: 'DC Casting Attestation';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface DcCastingAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      meltingAttestations: $ObjectMetadata.Link<MeltingAttestation, false>;
       rollingAttestations: $ObjectMetadata.Link<RollingAttestation, true>;
+      sourceMeltingAttestation: $ObjectMetadata.Link<MeltingAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +185,33 @@ export interface DcCastingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationSigned'
+       *   display name: 'AttestationTimestamp'
        */
-      attestationSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CastingSpeedMmPerSec'
+       *   display name: 'CanonicalTargetId'
        */
-      castingSpeedMmPerSec: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CastingTimestamp'
+       *   display name: 'CastCoilId'
        */
-      castingTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      castCoilId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoilDiameterMm'
+       */
+      coilDiameterMm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoolingRateCelsiusPerSecond'
+       */
+      coolingRateCelsiusPerSecond: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +245,15 @@ export interface DcCastingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SlabId'
+       *   display name: 'OntologyVerificationState'
        */
-      slabId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

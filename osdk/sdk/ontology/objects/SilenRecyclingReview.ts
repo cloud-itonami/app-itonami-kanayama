@@ -17,30 +17,45 @@ import type {
 
 export namespace SilenRecyclingReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'drossBatchId'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'purityGrade'
-    | 'recoveryEfficiency'
-    | 'reviewPeriod'
+    | 'recoveryYieldPercent'
+    | 'repositoryAnchorId'
+    | 'reviewApproved'
     | 'reviewTimestamp'
-    | 'siliconRecoveredKg'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly meltingAttestations: $SingleLinkAccessor<MeltingAttestation>;
+    readonly sourceMeltingAttestation: $SingleLinkAccessor<MeltingAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DrossBatchId'
+     */
+    readonly drossBatchId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +83,39 @@ export namespace SilenRecyclingReview {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PurityGrade'
      */
     readonly purityGrade: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecoveryEfficiency'
+     *   display name: 'RecoveryYieldPercent'
      */
-    readonly recoveryEfficiency: $PropType['double'] | undefined;
+    readonly recoveryYieldPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewPeriod'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewPeriod: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewApproved'
+     */
+    readonly reviewApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReviewTimestamp'
      */
     readonly reviewTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SiliconRecoveredKg'
-     */
-    readonly siliconRecoveredKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SilenRecyclingReview extends $ObjectTypeDefinition {
     strictProps: SilenRecyclingReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SilenRecyclingReview';
-    description: 'Reviews silicon recovery from dross and slag streams, tracking recovery efficiency and purity metrics.';
+    description: 'Review record for silicon recovery from dross, tracking recovery yield and purity assessment.';
     displayName: 'Silicon Recycling Review';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SilenRecyclingReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      meltingAttestations: $ObjectMetadata.Link<MeltingAttestation, false>;
+      sourceMeltingAttestation: $ObjectMetadata.Link<MeltingAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface SilenRecyclingReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DrossBatchId'
+       */
+      drossBatchId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +224,39 @@ export interface SilenRecyclingReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PurityGrade'
        */
       purityGrade: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecoveryEfficiency'
+       *   display name: 'RecoveryYieldPercent'
        */
-      recoveryEfficiency: $PropertyDef<'double', 'nullable', 'single'>;
+      recoveryYieldPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewPeriod'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewPeriod: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewApproved'
+       */
+      reviewApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReviewTimestamp'
        */
       reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SiliconRecoveredKg'
-       */
-      siliconRecoveredKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

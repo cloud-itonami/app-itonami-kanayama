@@ -17,10 +17,10 @@ export namespace registerIntakeLot {
       nullable: true;
       type: 'string';
     };
-    baleId: {
-      displayName: 'BaleId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,29 +53,47 @@ export namespace registerIntakeLot {
       nullable: false;
       type: 'string';
     };
-    grossWeightKg: {
-      displayName: 'GrossWeightKg';
+    grossMassKg: {
+      displayName: 'GrossMassKg';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    originFacility: {
-      displayName: 'OriginFacility';
+    intakeTimestamp: {
+      displayName: 'IntakeTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    lotIdentifier: {
+      displayName: 'LotIdentifier';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    qaPassed: {
-      displayName: 'QaPassed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    qaPass: {
+      displayName: 'QaPass';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    qaTimestamp: {
-      displayName: 'QaTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    sourceFacility: {
+      displayName: 'SourceFacility';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +110,12 @@ export namespace registerIntakeLot {
   };
 
   /**
-   * Registers a new UBC bale or scrap lot into the intake record with weight, origin, and alloy series data.
+   * Registers a new UBC bale or scrap lot into the intake queue with mass and alloy classification.
    */
   export interface Params {
     readonly alloySeries?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly baleId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +127,19 @@ export namespace registerIntakeLot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grossWeightKg: ActionParam.PrimitiveType<'double'>;
+    readonly grossMassKg: ActionParam.PrimitiveType<'double'>;
 
-    readonly originFacility: ActionParam.PrimitiveType<'string'>;
+    readonly intakeTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly qaPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lotIdentifier: ActionParam.PrimitiveType<'string'>;
 
-    readonly qaTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly qaPass?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceFacility: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace registerIntakeLot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new UBC bale or scrap lot into the intake record with weight, origin, and alloy series data.
+     * Registers a new UBC bale or scrap lot into the intake queue with mass and alloy classification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerIntakeLot.Params,
@@ -140,30 +164,33 @@ export namespace registerIntakeLot {
 }
 
 /**
- * Registers a new UBC bale or scrap lot into the intake record with weight, origin, and alloy series data.
+ * Registers a new UBC bale or scrap lot into the intake queue with mass and alloy classification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} [alloySeries]
- * @param {ActionParam.PrimitiveType<"string">} baleId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} grossWeightKg
- * @param {ActionParam.PrimitiveType<"string">} originFacility
- * @param {ActionParam.PrimitiveType<"boolean">} [qaPassed]
- * @param {ActionParam.PrimitiveType<"timestamp">} [qaTimestamp]
+ * @param {ActionParam.PrimitiveType<"double">} grossMassKg
+ * @param {ActionParam.PrimitiveType<"timestamp">} [intakeTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} lotIdentifier
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [qaPass]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceFacility
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerIntakeLot extends ActionDefinition<registerIntakeLot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerIntakeLot';
-    description: 'Registers a new UBC bale or scrap lot into the intake record with weight, origin, and alloy series data.';
+    description: 'Registers a new UBC bale or scrap lot into the intake queue with mass and alloy classification.';
     displayName: 'Register Intake Lot';
     modifiedEntities: {
       IntakeRecord: {

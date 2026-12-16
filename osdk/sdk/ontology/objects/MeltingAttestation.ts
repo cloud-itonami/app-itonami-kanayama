@@ -3,8 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IntakeRecord } from './IntakeRecord.js';
 import type { DcCastingAttestation } from './DcCastingAttestation.js';
-import type { SilenRecyclingReview } from './SilenRecyclingReview.js';
 import type { AirEmissionsAuditRecord } from './AirEmissionsAuditRecord.js';
+import type { SilenRecyclingReview } from './SilenRecyclingReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,52 +20,54 @@ import type {
 
 export namespace MeltingAttestation {
   export type PropertyKeys =
-    | 'alloyComposition'
-    | 'attestationSigned'
+    | 'attestationTimestamp'
+    | 'canonicalTargetId'
+    | 'compositionVerified'
     | 'createdAt'
-    | 'drossRecoveryRate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'furnaceId'
     | 'governanceStatus'
+    | 'holdDurationSeconds'
     | 'meltTemperatureCelsius'
-    | 'meltTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly castingAttestations: DcCastingAttestation.ObjectSet;
-    readonly emissionsAudits: AirEmissionsAuditRecord.ObjectSet;
-    readonly intakeRecords: $SingleLinkAccessor<IntakeRecord>;
-    readonly recyclingReviews: SilenRecyclingReview.ObjectSet;
+    readonly dcCastingAttestations: DcCastingAttestation.ObjectSet;
+    readonly emissionsAuditRecords: AirEmissionsAuditRecord.ObjectSet;
+    readonly siliconRecyclingReviews: SilenRecyclingReview.ObjectSet;
+    readonly sourceIntakeRecord: $SingleLinkAccessor<IntakeRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AlloyComposition'
+     *   display name: 'AttestationTimestamp'
      */
-    readonly alloyComposition: $PropType['string'] | undefined;
+    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AttestationSigned'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationSigned: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompositionVerified'
+     */
+    readonly compositionVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DrossRecoveryRate'
-     */
-    readonly drossRecoveryRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -99,15 +101,27 @@ export namespace MeltingAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'HoldDurationSeconds'
+     */
+    readonly holdDurationSeconds: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'MeltTemperatureCelsius'
      */
     readonly meltTemperatureCelsius: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeltTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly meltTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +164,7 @@ export interface MeltingAttestation extends $ObjectTypeDefinition {
     strictProps: MeltingAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MeltingAttestation';
-    description: 'Attests to the melt run in the furnace cell, recording temperature, alloy composition, and dross recovery metrics.';
+    description: 'Attestation record for a furnace melt run, documenting temperature, hold time, and alloy composition verification.';
     displayName: 'Melting Attestation';
     icon: {
       type: 'blueprint';
@@ -159,16 +173,16 @@ export interface MeltingAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      castingAttestations: $ObjectMetadata.Link<DcCastingAttestation, true>;
-      emissionsAudits: $ObjectMetadata.Link<AirEmissionsAuditRecord, true>;
-      intakeRecords: $ObjectMetadata.Link<IntakeRecord, false>;
-      recyclingReviews: $ObjectMetadata.Link<SilenRecyclingReview, true>;
+      dcCastingAttestations: $ObjectMetadata.Link<DcCastingAttestation, true>;
+      emissionsAuditRecords: $ObjectMetadata.Link<AirEmissionsAuditRecord, true>;
+      siliconRecyclingReviews: $ObjectMetadata.Link<SilenRecyclingReview, true>;
+      sourceIntakeRecord: $ObjectMetadata.Link<IntakeRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -177,27 +191,27 @@ export interface MeltingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AlloyComposition'
+       *   display name: 'AttestationTimestamp'
        */
-      alloyComposition: $PropertyDef<'string', 'nullable', 'single'>;
+      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AttestationSigned'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompositionVerified'
+       */
+      compositionVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DrossRecoveryRate'
-       */
-      drossRecoveryRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,15 +245,27 @@ export interface MeltingAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HoldDurationSeconds'
+       */
+      holdDurationSeconds: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'MeltTemperatureCelsius'
        */
       meltTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeltTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      meltTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

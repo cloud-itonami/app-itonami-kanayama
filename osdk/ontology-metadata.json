@@ -2,7 +2,7 @@
   "actionTypes": {
     "complete-silen-review": {
       "apiName": "complete-silen-review",
-      "description": "Finalizes a silicon recycling review with recovery efficiency and purity grade results.",
+      "description": "Completes a dross silicon recovery review by recording yield and approving or rejecting the batch.",
       "displayName": "Complete Silicon Recycling Review",
       "operations": [
         {
@@ -11,12 +11,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "drossBatchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DrossBatchId",
           "required": true,
           "typeClasses": []
         },
@@ -100,31 +118,49 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "purityGrade": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "PurityGrade",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "recoveryEfficiency": {
+        "recoveryYieldPercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "RecoveryEfficiency",
+          "displayName": "RecoveryYieldPercent",
           "required": true,
           "typeClasses": []
         },
-        "reviewPeriod": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewPeriod",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewApproved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ReviewApproved",
+          "required": false,
           "typeClasses": []
         },
         "reviewTimestamp": {
@@ -134,15 +170,6 @@
           "description": "",
           "displayName": "ReviewTimestamp",
           "required": false,
-          "typeClasses": []
-        },
-        "siliconRecoveredKg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "SiliconRecoveredKg",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "log-emissions-audit": {
       "apiName": "log-emissions-audit",
-      "description": "Creates or updates an air emissions audit record with measured pollutant concentrations and compliance determination.",
+      "description": "Logs a periodic air emissions audit result including NOx and dioxin/furan measurements.",
       "displayName": "Log Emissions Audit",
       "operations": [
         {
@@ -196,12 +223,21 @@
           "required": true,
           "typeClasses": []
         },
-        "compliant": {
+        "auditTimestamp": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Compliant",
+          "displayName": "AuditTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -212,6 +248,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dioxinFuranNgPerNm3": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DioxinFuranNgPerNm3",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -294,30 +339,39 @@
             }
           }
         },
-        "noxPpm": {
+        "noxEmissionsMgPerHour": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "NoxPpm",
-          "required": false,
-          "typeClasses": []
-        },
-        "particulateMatterUgM3": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ParticulateMatterUgM3",
+          "displayName": "NoxEmissionsMgPerHour",
           "required": true,
           "typeClasses": []
         },
-        "soxPpm": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SoxPpm",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "regulatoryCompliant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RegulatoryCompliant",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -345,7 +399,7 @@
     },
     "qualify-rolling-coil": {
       "apiName": "qualify-rolling-coil",
-      "description": "Sets the coil qualification flag to true after dimensional and metallurgical testing passes.",
+      "description": "Qualifies a rolled coil for downstream use by verifying mechanical properties against alloy specification.",
       "displayName": "Qualify Rolling Coil",
       "operations": [
         {
@@ -354,6 +408,24 @@
         }
       ],
       "parameters": {
+        "attestationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AttestationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "coilId": {
           "dataType": {
             "type": "string"
@@ -361,15 +433,6 @@
           "description": "",
           "displayName": "CoilId",
           "required": true,
-          "typeClasses": []
-        },
-        "coilQualified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "CoilQualified",
-          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -426,12 +489,12 @@
             }
           }
         },
-        "finalThicknessMm": {
+        "exitThicknessMm": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "FinalThicknessMm",
+          "displayName": "ExitThicknessMm",
           "required": true,
           "typeClasses": []
         },
@@ -470,21 +533,39 @@
             }
           }
         },
-        "reductionRatio": {
+        "mechanicalPropertiesVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "MechanicalPropertiesVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reductionRatioPercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ReductionRatio",
+          "displayName": "ReductionRatioPercent",
           "required": true,
           "typeClasses": []
         },
-        "rollingTimestamp": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RollingTimestamp",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +593,7 @@
     },
     "register-intake-lot": {
       "apiName": "register-intake-lot",
-      "description": "Registers a new UBC bale or scrap lot into the intake record with weight, origin, and alloy series data.",
+      "description": "Registers a new UBC bale or scrap lot into the intake queue with mass and alloy classification.",
       "displayName": "Register Intake Lot",
       "operations": [
         {
@@ -530,13 +611,13 @@
           "required": false,
           "typeClasses": []
         },
-        "baleId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BaleId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -628,40 +709,67 @@
             }
           }
         },
-        "grossWeightKg": {
+        "grossMassKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "GrossWeightKg",
+          "displayName": "GrossMassKg",
           "required": true,
           "typeClasses": []
         },
-        "originFacility": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OriginFacility",
-          "required": true,
-          "typeClasses": []
-        },
-        "qaPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "QaPassed",
-          "required": false,
-          "typeClasses": []
-        },
-        "qaTimestamp": {
+        "intakeTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "QaTimestamp",
+          "displayName": "IntakeTimestamp",
           "required": false,
+          "typeClasses": []
+        },
+        "lotIdentifier": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "LotIdentifier",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "qaPass": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "QaPass",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceFacility": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceFacility",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,7 +796,7 @@
     },
     "sign-melting-attestation": {
       "apiName": "sign-melting-attestation",
-      "description": "Marks a melting attestation as signed off after furnace run completion and alloy verification.",
+      "description": "Signs and finalizes a melting attestation after furnace run completion and composition verification.",
       "displayName": "Sign Melting Attestation",
       "operations": [
         {
@@ -697,21 +805,30 @@
         }
       ],
       "parameters": {
-        "alloyComposition": {
+        "attestationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AttestationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AlloyComposition",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "attestationSigned": {
+        "compositionVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "AttestationSigned",
+          "displayName": "CompositionVerified",
           "required": false,
           "typeClasses": []
         },
@@ -722,15 +839,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "drossRecoveryRate": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DrossRecoveryRate",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -822,6 +930,15 @@
             }
           }
         },
+        "holdDurationSeconds": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "HoldDurationSeconds",
+          "required": true,
+          "typeClasses": []
+        },
         "meltTemperatureCelsius": {
           "dataType": {
             "type": "double"
@@ -831,12 +948,21 @@
           "required": true,
           "typeClasses": []
         },
-        "meltTimestamp": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MeltTimestamp",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -865,117 +991,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kanayama under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AirEmissionsAuditRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,9 +1102,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "meltingAttestations",
+          "apiName": "sourceMeltingAttestation",
           "cardinality": "ONE",
-          "displayName": "meltingAttestations",
+          "displayName": "sourceMeltingAttestation",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.MeltingAttestation.melting-to-emissions-audit.AirEmissionsAuditRecord",
           "objectTypeApiName": "MeltingAttestation",
@@ -997,7 +1115,7 @@
         "aliases": [],
         "apiName": "AirEmissionsAuditRecord",
         "datasources": [],
-        "description": "Documents periodic air emissions audit results for the mill, including particulate matter, NOx, and SOx measurements.",
+        "description": "Audit record capturing stack emissions data, dioxin/furan levels, and regulatory compliance status for a production period.",
         "displayName": "Air Emissions Audit Record",
         "icon": {
           "color": "#2D72D2",
@@ -1031,12 +1149,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "compliant": {
+          "auditTimestamp": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "Compliant",
-            "rid": "ri.AirEmissionsAuditRecord.compliant",
+            "displayName": "AuditTimestamp",
+            "rid": "ri.AirEmissionsAuditRecord.auditTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AirEmissionsAuditRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1049,6 +1179,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.AirEmissionsAuditRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dioxinFuranNgPerNm3": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DioxinFuranNgPerNm3",
+            "rid": "ri.AirEmissionsAuditRecord.dioxinFuranNgPerNm3",
             "status": {
               "type": "active"
             },
@@ -1103,36 +1245,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "noxPpm": {
+          "noxEmissionsMgPerHour": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "NoxPpm",
-            "rid": "ri.AirEmissionsAuditRecord.noxPpm",
+            "displayName": "NoxEmissionsMgPerHour",
+            "rid": "ri.AirEmissionsAuditRecord.noxEmissionsMgPerHour",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "particulateMatterUgM3": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ParticulateMatterUgM3",
-            "rid": "ri.AirEmissionsAuditRecord.particulateMatterUgM3",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AirEmissionsAuditRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "soxPpm": {
+          "regulatoryCompliant": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "SoxPpm",
-            "rid": "ri.AirEmissionsAuditRecord.soxPpm",
+            "displayName": "RegulatoryCompliant",
+            "rid": "ri.AirEmissionsAuditRecord.regulatoryCompliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AirEmissionsAuditRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1173,7 +1327,7 @@
     "DcCastingAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1182,11 +1336,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "meltingAttestations",
+          "apiName": "sourceMeltingAttestation",
           "cardinality": "ONE",
-          "displayName": "meltingAttestations",
+          "displayName": "sourceMeltingAttestation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MeltingAttestation.melting-to-casting.DcCastingAttestation",
+          "linkTypeRid": "ri.MeltingAttestation.melting-to-dc-casting.DcCastingAttestation",
           "objectTypeApiName": "MeltingAttestation",
           "status": "ACTIVE"
         },
@@ -1194,7 +1348,7 @@
           "apiName": "rollingAttestations",
           "cardinality": "MANY",
           "displayName": "rollingAttestations",
-          "linkTypeRid": "ri.DcCastingAttestation.casting-to-rolling.RollingAttestation",
+          "linkTypeRid": "ri.DcCastingAttestation.dc-casting-to-rolling.RollingAttestation",
           "objectTypeApiName": "RollingAttestation",
           "status": "ACTIVE"
         }
@@ -1203,7 +1357,7 @@
         "aliases": [],
         "apiName": "DcCastingAttestation",
         "datasources": [],
-        "description": "Records the DC casting run producing a slab or coil precursor, including cooling parameters and surface quality.",
+        "description": "Attestation for a direct-chill casting run, recording coil geometry, cooling rate, and surface quality.",
         "displayName": "DC Casting Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1213,36 +1367,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationSigned": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "AttestationSigned",
-            "rid": "ri.DcCastingAttestation.attestationSigned",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "castingSpeedMmPerSec": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CastingSpeedMmPerSec",
-            "rid": "ri.DcCastingAttestation.castingSpeedMmPerSec",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "castingTimestamp": {
+          "attestationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "CastingTimestamp",
-            "rid": "ri.DcCastingAttestation.castingTimestamp",
+            "displayName": "AttestationTimestamp",
+            "rid": "ri.DcCastingAttestation.attestationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DcCastingAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "castCoilId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CastCoilId",
+            "rid": "ri.DcCastingAttestation.castCoilId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coilDiameterMm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoilDiameterMm",
+            "rid": "ri.DcCastingAttestation.coilDiameterMm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coolingRateCelsiusPerSecond": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoolingRateCelsiusPerSecond",
+            "rid": "ri.DcCastingAttestation.coolingRateCelsiusPerSecond",
             "status": {
               "type": "active"
             },
@@ -1309,12 +1487,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "slabId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SlabId",
-            "rid": "ri.DcCastingAttestation.slabId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DcCastingAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DcCastingAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1367,7 +1557,7 @@
     "IntakeRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1382,13 +1572,31 @@
           "linkTypeRid": "ri.IntakeRecord.intake-to-melting.MeltingAttestation",
           "objectTypeApiName": "MeltingAttestation",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kanayama-circular-metallurgy-to-repository-anchor.IntakeRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kanayama-circular-metallurgy-to-canonical-parent.IntakeRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "IntakeRecord",
         "datasources": [],
-        "description": "Tracks a UBC bale or scrap lot received at the mill for processing, including origin, weight, and QA inspection results.",
+        "description": "Tracks a UBC bale or scrap lot entering the recycling mill for quality assessment and alloy classification.",
         "displayName": "Intake Record",
         "icon": {
           "color": "#2D72D2",
@@ -1410,12 +1618,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "baleId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BaleId",
-            "rid": "ri.IntakeRecord.baleId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IntakeRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1482,48 +1690,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "grossWeightKg": {
+          "grossMassKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "GrossWeightKg",
-            "rid": "ri.IntakeRecord.grossWeightKg",
+            "displayName": "GrossMassKg",
+            "rid": "ri.IntakeRecord.grossMassKg",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "originFacility": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OriginFacility",
-            "rid": "ri.IntakeRecord.originFacility",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "qaPassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "QaPassed",
-            "rid": "ri.IntakeRecord.qaPassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "qaTimestamp": {
+          "intakeTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "QaTimestamp",
-            "rid": "ri.IntakeRecord.qaTimestamp",
+            "displayName": "IntakeTimestamp",
+            "rid": "ri.IntakeRecord.intakeTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lotIdentifier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "LotIdentifier",
+            "rid": "ri.IntakeRecord.lotIdentifier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IntakeRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "qaPass": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "QaPass",
+            "rid": "ri.IntakeRecord.qaPass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IntakeRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceFacility": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceFacility",
+            "rid": "ri.IntakeRecord.sourceFacility",
             "status": {
               "type": "active"
             },
@@ -1564,7 +1808,7 @@
     "MeltingAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1573,36 +1817,36 @@
       },
       "linkTypes": [
         {
-          "apiName": "intakeRecords",
+          "apiName": "sourceIntakeRecord",
           "cardinality": "ONE",
-          "displayName": "intakeRecords",
+          "displayName": "sourceIntakeRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.IntakeRecord.intake-to-melting.MeltingAttestation",
           "objectTypeApiName": "IntakeRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "castingAttestations",
+          "apiName": "dcCastingAttestations",
           "cardinality": "MANY",
-          "displayName": "castingAttestations",
-          "linkTypeRid": "ri.MeltingAttestation.melting-to-casting.DcCastingAttestation",
+          "displayName": "dcCastingAttestations",
+          "linkTypeRid": "ri.MeltingAttestation.melting-to-dc-casting.DcCastingAttestation",
           "objectTypeApiName": "DcCastingAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "recyclingReviews",
+          "apiName": "emissionsAuditRecords",
           "cardinality": "MANY",
-          "displayName": "recyclingReviews",
-          "linkTypeRid": "ri.MeltingAttestation.melting-to-dross-review.SilenRecyclingReview",
-          "objectTypeApiName": "SilenRecyclingReview",
+          "displayName": "emissionsAuditRecords",
+          "linkTypeRid": "ri.MeltingAttestation.melting-to-emissions-audit.AirEmissionsAuditRecord",
+          "objectTypeApiName": "AirEmissionsAuditRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "emissionsAudits",
+          "apiName": "siliconRecyclingReviews",
           "cardinality": "MANY",
-          "displayName": "emissionsAudits",
-          "linkTypeRid": "ri.MeltingAttestation.melting-to-emissions-audit.AirEmissionsAuditRecord",
-          "objectTypeApiName": "AirEmissionsAuditRecord",
+          "displayName": "siliconRecyclingReviews",
+          "linkTypeRid": "ri.MeltingAttestation.melting-to-silicon-review.SilenRecyclingReview",
+          "objectTypeApiName": "SilenRecyclingReview",
           "status": "ACTIVE"
         }
       ],
@@ -1610,7 +1854,7 @@
         "aliases": [],
         "apiName": "MeltingAttestation",
         "datasources": [],
-        "description": "Attests to the melt run in the furnace cell, recording temperature, alloy composition, and dross recovery metrics.",
+        "description": "Attestation record for a furnace melt run, documenting temperature, hold time, and alloy composition verification.",
         "displayName": "Melting Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1620,24 +1864,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "alloyComposition": {
+          "attestationTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "AlloyComposition",
-            "rid": "ri.MeltingAttestation.alloyComposition",
+            "displayName": "AttestationTimestamp",
+            "rid": "ri.MeltingAttestation.attestationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "attestationSigned": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MeltingAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compositionVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "AttestationSigned",
-            "rid": "ri.MeltingAttestation.attestationSigned",
+            "displayName": "CompositionVerified",
+            "rid": "ri.MeltingAttestation.compositionVerified",
             "status": {
               "type": "active"
             },
@@ -1650,18 +1906,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.MeltingAttestation.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "drossRecoveryRate": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DrossRecoveryRate",
-            "rid": "ri.MeltingAttestation.drossRecoveryRate",
             "status": {
               "type": "active"
             },
@@ -1728,6 +1972,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "holdDurationSeconds": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "HoldDurationSeconds",
+            "rid": "ri.MeltingAttestation.holdDurationSeconds",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "meltTemperatureCelsius": {
             "dataType": {
               "type": "double"
@@ -1740,12 +1996,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "meltTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "MeltTimestamp",
-            "rid": "ri.MeltingAttestation.meltTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MeltingAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MeltingAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1786,7 +2054,7 @@
     "RollingAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1795,11 +2063,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "castingAttestations",
+          "apiName": "sourceDcCastingAttestation",
           "cardinality": "ONE",
-          "displayName": "castingAttestations",
+          "displayName": "sourceDcCastingAttestation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DcCastingAttestation.casting-to-rolling.RollingAttestation",
+          "linkTypeRid": "ri.DcCastingAttestation.dc-casting-to-rolling.RollingAttestation",
           "objectTypeApiName": "DcCastingAttestation",
           "status": "ACTIVE"
         }
@@ -1808,7 +2076,7 @@
         "aliases": [],
         "apiName": "RollingAttestation",
         "datasources": [],
-        "description": "Attests to hot or cold rolling passes, recording reduction ratios, thickness, and coil qualification status.",
+        "description": "Attestation for a hot or cold rolling pass, documenting reduction ratio, exit thickness, and mechanical properties.",
         "displayName": "Rolling Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1818,24 +2086,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coilId": {
+          "attestationTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CoilId",
-            "rid": "ri.RollingAttestation.coilId",
+            "displayName": "AttestationTimestamp",
+            "rid": "ri.RollingAttestation.attestationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coilQualified": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CoilQualified",
-            "rid": "ri.RollingAttestation.coilQualified",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RollingAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coilId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CoilId",
+            "rid": "ri.RollingAttestation.coilId",
             "status": {
               "type": "active"
             },
@@ -1890,12 +2170,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "finalThicknessMm": {
+          "exitThicknessMm": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "FinalThicknessMm",
-            "rid": "ri.RollingAttestation.finalThicknessMm",
+            "displayName": "ExitThicknessMm",
+            "rid": "ri.RollingAttestation.exitThicknessMm",
             "status": {
               "type": "active"
             },
@@ -1914,24 +2194,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reductionRatio": {
+          "mechanicalPropertiesVerified": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "ReductionRatio",
-            "rid": "ri.RollingAttestation.reductionRatio",
+            "displayName": "MechanicalPropertiesVerified",
+            "rid": "ri.RollingAttestation.mechanicalPropertiesVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rollingTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RollingTimestamp",
-            "rid": "ri.RollingAttestation.rollingTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RollingAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reductionRatioPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReductionRatioPercent",
+            "rid": "ri.RollingAttestation.reductionRatioPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RollingAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1972,7 +2276,7 @@
     "SilenRecyclingReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1981,11 +2285,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "meltingAttestations",
+          "apiName": "sourceMeltingAttestation",
           "cardinality": "ONE",
-          "displayName": "meltingAttestations",
+          "displayName": "sourceMeltingAttestation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MeltingAttestation.melting-to-dross-review.SilenRecyclingReview",
+          "linkTypeRid": "ri.MeltingAttestation.melting-to-silicon-review.SilenRecyclingReview",
           "objectTypeApiName": "MeltingAttestation",
           "status": "ACTIVE"
         }
@@ -1994,7 +2298,7 @@
         "aliases": [],
         "apiName": "SilenRecyclingReview",
         "datasources": [],
-        "description": "Reviews silicon recovery from dross and slag streams, tracking recovery efficiency and purity metrics.",
+        "description": "Review record for silicon recovery from dross, tracking recovery yield and purity assessment.",
         "displayName": "Silicon Recycling Review",
         "icon": {
           "color": "#2D72D2",
@@ -2004,12 +2308,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenRecyclingReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.SilenRecyclingReview.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "drossBatchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DrossBatchId",
+            "rid": "ri.SilenRecyclingReview.drossBatchId",
             "status": {
               "type": "active"
             },
@@ -2064,6 +2392,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenRecyclingReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "purityGrade": {
             "dataType": {
               "type": "string"
@@ -2076,24 +2416,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recoveryEfficiency": {
+          "recoveryYieldPercent": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "RecoveryEfficiency",
-            "rid": "ri.SilenRecyclingReview.recoveryEfficiency",
+            "displayName": "RecoveryYieldPercent",
+            "rid": "ri.SilenRecyclingReview.recoveryYieldPercent",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewPeriod": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewPeriod",
-            "rid": "ri.SilenRecyclingReview.reviewPeriod",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenRecyclingReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewApproved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ReviewApproved",
+            "rid": "ri.SilenRecyclingReview.reviewApproved",
             "status": {
               "type": "active"
             },
@@ -2106,18 +2458,6 @@
             },
             "displayName": "ReviewTimestamp",
             "rid": "ri.SilenRecyclingReview.reviewTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "siliconRecoveredKg": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "SiliconRecoveredKg",
-            "rid": "ri.SilenRecyclingReview.siliconRecoveredKg",
             "status": {
               "type": "active"
             },
@@ -2154,54 +2494,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kanayamaCircularMetallurgyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kanayamaCircularMetallurgyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kanayama-circular-metallurgy-to-repository-anchor.IntakeRecord",
+          "objectTypeApiName": "IntakeRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kanayamaCircularMetallurgyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kanayamaCircularMetallurgyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kanayama-circular-metallurgy-to-canonical-parent.IntakeRecord",
+          "objectTypeApiName": "IntakeRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKanayama",
-    "description": "Closed-loop aluminum UBC recycling ontology tracking material flow from bale intake through melting, casting, rolling, and finishing to coil shipment with emissions and quality attestation.",
+    "description": "Closed-loop aluminum UBC recycling ontology tracking material flow from intake through melting, casting, rolling, and emissions audit with attestation-gated state transitions.",
     "displayName": "Kanayama Circular Metallurgy Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kanayama-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

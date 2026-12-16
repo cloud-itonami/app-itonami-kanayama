@@ -19,20 +19,23 @@ export namespace AirEmissionsAuditRecord {
   export type PropertyKeys =
     | 'auditPeriodEnd'
     | 'auditPeriodStart'
-    | 'compliant'
+    | 'auditTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dioxinFuranNgPerNm3'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'noxPpm'
-    | 'particulateMatterUgM3'
-    | 'soxPpm'
+    | 'noxEmissionsMgPerHour'
+    | 'ontologyVerificationState'
+    | 'regulatoryCompliant'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly meltingAttestations: $SingleLinkAccessor<MeltingAttestation>;
+    readonly sourceMeltingAttestation: $SingleLinkAccessor<MeltingAttestation>;
   }
 
   export interface Props {
@@ -51,15 +54,27 @@ export namespace AirEmissionsAuditRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Compliant'
+     *   display name: 'AuditTimestamp'
      */
-    readonly compliant: $PropType['boolean'] | undefined;
+    readonly auditTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DioxinFuranNgPerNm3'
+     */
+    readonly dioxinFuranNgPerNm3: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +102,27 @@ export namespace AirEmissionsAuditRecord {
     /**
      *   property status: active
      *
-     *   display name: 'NoxPpm'
+     *   display name: 'NoxEmissionsMgPerHour'
      */
-    readonly noxPpm: $PropType['double'] | undefined;
+    readonly noxEmissionsMgPerHour: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticulateMatterUgM3'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly particulateMatterUgM3: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoxPpm'
+     *   display name: 'RegulatoryCompliant'
      */
-    readonly soxPpm: $PropType['double'] | undefined;
+    readonly regulatoryCompliant: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface AirEmissionsAuditRecord extends $ObjectTypeDefinition {
     strictProps: AirEmissionsAuditRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AirEmissionsAuditRecord';
-    description: 'Documents periodic air emissions audit results for the mill, including particulate matter, NOx, and SOx measurements.';
+    description: 'Audit record capturing stack emissions data, dioxin/furan levels, and regulatory compliance status for a production period.';
     displayName: 'Air Emissions Audit Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface AirEmissionsAuditRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      meltingAttestations: $ObjectMetadata.Link<MeltingAttestation, false>;
+      sourceMeltingAttestation: $ObjectMetadata.Link<MeltingAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,15 +201,27 @@ export interface AirEmissionsAuditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Compliant'
+       *   display name: 'AuditTimestamp'
        */
-      compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      auditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DioxinFuranNgPerNm3'
+       */
+      dioxinFuranNgPerNm3: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +249,27 @@ export interface AirEmissionsAuditRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NoxPpm'
+       *   display name: 'NoxEmissionsMgPerHour'
        */
-      noxPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      noxEmissionsMgPerHour: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticulateMatterUgM3'
+       *   display name: 'OntologyVerificationState'
        */
-      particulateMatterUgM3: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoxPpm'
+       *   display name: 'RegulatoryCompliant'
        */
-      soxPpm: $PropertyDef<'double', 'nullable', 'single'>;
+      regulatoryCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

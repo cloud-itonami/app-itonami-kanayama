@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MeltingAttestation } from './MeltingAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +20,26 @@ import type {
 export namespace IntakeRecord {
   export type PropertyKeys =
     | 'alloySeries'
-    | 'baleId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grossWeightKg'
-    | 'originFacility'
-    | 'qaPassed'
-    | 'qaTimestamp'
+    | 'grossMassKg'
+    | 'intakeTimestamp'
+    | 'lotIdentifier'
+    | 'ontologyVerificationState'
+    | 'qaPass'
+    | 'repositoryAnchorId'
+    | 'sourceFacility'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly meltingAttestations: MeltingAttestation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -45,9 +52,9 @@ export namespace IntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'BaleId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly baleId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +88,45 @@ export namespace IntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GrossWeightKg'
+     *   display name: 'GrossMassKg'
      */
-    readonly grossWeightKg: $PropType['double'] | undefined;
+    readonly grossMassKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginFacility'
+     *   display name: 'IntakeTimestamp'
      */
-    readonly originFacility: $PropType['string'] | undefined;
+    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QaPassed'
+     *   display name: 'LotIdentifier'
      */
-    readonly qaPassed: $PropType['boolean'] | undefined;
+    readonly lotIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QaTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly qaTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'QaPass'
+     */
+    readonly qaPass: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceFacility'
+     */
+    readonly sourceFacility: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +169,7 @@ export interface IntakeRecord extends $ObjectTypeDefinition {
     strictProps: IntakeRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IntakeRecord';
-    description: 'Tracks a UBC bale or scrap lot received at the mill for processing, including origin, weight, and QA inspection results.';
+    description: 'Tracks a UBC bale or scrap lot entering the recycling mill for quality assessment and alloy classification.';
     displayName: 'Intake Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +178,15 @@ export interface IntakeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       meltingAttestations: $ObjectMetadata.Link<MeltingAttestation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +201,9 @@ export interface IntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BaleId'
+       *   display name: 'CanonicalTargetId'
        */
-      baleId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +237,45 @@ export interface IntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrossWeightKg'
+       *   display name: 'GrossMassKg'
        */
-      grossWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      grossMassKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginFacility'
+       *   display name: 'IntakeTimestamp'
        */
-      originFacility: $PropertyDef<'string', 'nullable', 'single'>;
+      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QaPassed'
+       *   display name: 'LotIdentifier'
        */
-      qaPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lotIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QaTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      qaTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'QaPass'
+       */
+      qaPass: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceFacility'
+       */
+      sourceFacility: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

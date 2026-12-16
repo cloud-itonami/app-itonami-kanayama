@@ -23,17 +23,29 @@ export namespace logEmissionsAudit {
       nullable: false;
       type: 'timestamp';
     };
-    compliant: {
-      displayName: 'Compliant';
+    auditTimestamp: {
+      displayName: 'AuditTimestamp';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    dioxinFuranNgPerNm3: {
+      displayName: 'DioxinFuranNgPerNm3';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,23 +71,29 @@ export namespace logEmissionsAudit {
       nullable: false;
       type: 'string';
     };
-    noxPpm: {
-      displayName: 'NoxPpm';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    particulateMatterUgM3: {
-      displayName: 'ParticulateMatterUgM3';
+    noxEmissionsMgPerHour: {
+      displayName: 'NoxEmissionsMgPerHour';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    soxPpm: {
-      displayName: 'SoxPpm';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    regulatoryCompliant: {
+      displayName: 'RegulatoryCompliant';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,16 +110,20 @@ export namespace logEmissionsAudit {
   };
 
   /**
-   * Creates or updates an air emissions audit record with measured pollutant concentrations and compliance determination.
+   * Logs a periodic air emissions audit result including NOx and dioxin/furan measurements.
    */
   export interface Params {
     readonly auditPeriodEnd: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly auditPeriodStart: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly compliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly auditTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dioxinFuranNgPerNm3?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +133,13 @@ export namespace logEmissionsAudit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly noxPpm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly noxEmissionsMgPerHour: ActionParam.PrimitiveType<'double'>;
 
-    readonly particulateMatterUgM3: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly soxPpm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly regulatoryCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace logEmissionsAudit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates an air emissions audit record with measured pollutant concentrations and compliance determination.
+     * Logs a periodic air emissions audit result including NOx and dioxin/furan measurements.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logEmissionsAudit.Params,
@@ -140,7 +164,7 @@ export namespace logEmissionsAudit {
 }
 
 /**
- * Creates or updates an air emissions audit record with measured pollutant concentrations and compliance determination.
+ * Logs a periodic air emissions audit result including NOx and dioxin/furan measurements.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -148,22 +172,25 @@ export namespace logEmissionsAudit {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} auditPeriodEnd
  * @param {ActionParam.PrimitiveType<"timestamp">} auditPeriodStart
- * @param {ActionParam.PrimitiveType<"boolean">} [compliant]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [auditTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} [dioxinFuranNgPerNm3]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [noxPpm]
- * @param {ActionParam.PrimitiveType<"double">} particulateMatterUgM3
- * @param {ActionParam.PrimitiveType<"double">} [soxPpm]
+ * @param {ActionParam.PrimitiveType<"double">} noxEmissionsMgPerHour
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [regulatoryCompliant]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface logEmissionsAudit extends ActionDefinition<logEmissionsAudit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logEmissionsAudit';
-    description: 'Creates or updates an air emissions audit record with measured pollutant concentrations and compliance determination.';
+    description: 'Logs a periodic air emissions audit result including NOx and dioxin/furan measurements.';
     displayName: 'Log Emissions Audit';
     modifiedEntities: {
       AirEmissionsAuditRecord: {

@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kanayama
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kanayamacircularmetallurgy.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kanayama")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 8355)
+    (:md/sha256 "776057dda55733b0fe5aafce1275301fabd43906ceb47331fa567e8a81e6e46f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1857)
+    (:md/sha256 "978eb619ce41a4ec6af4b9d6da6aad3e066cedee5a05fea60c40277f28d72eb0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7288)
+    (:md/sha256 "6a2529972777a6b60e45f7d8c4e4656e0a091af39a03687a797a998c68ba87b6"))
+
+)
